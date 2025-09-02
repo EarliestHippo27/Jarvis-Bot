@@ -18,19 +18,10 @@ import java.util.List;
 import java.util.Locale;
 
 public class EventListener extends ListenerAdapter {
+    final GenerateText jarvis;
 
-    @Override
-    public void onMessageReactionAdd(@NotNull MessageReactionAddEvent event) {
-        User user = event.getUser();
-        String emoji = event.getReaction().getEmoji().getAsReactionCode();
-        Channel channel = event.getChannel();
-        String channelMention = event.getChannel().getAsMention(); // IN this case, the mention will be a link to server channel
-        event.getJumpUrl(); // Gets a jump link to the message with the reaction
-
-        String message = user.getAsTag() + " reacted to a message with " + emoji + " in the " + channelMention + " channel";
-
-        //event.getGuild().getDefaultChannel().asTextChannel().sendMessage(message).queue();
-        event.getChannel().asTextChannel().sendMessage(message).queue();
+    public EventListener(){
+        jarvis = new GenerateText();
     }
 
     @Override
@@ -41,9 +32,7 @@ public class EventListener extends ListenerAdapter {
         content = content.toLowerCase(Locale.ROOT);
         if (!content.contains("jarvis")) return;
 
-
-        GenerateText jarvis = new GenerateText();
-        String response = jarvis.getText(content);
+        String response = jarvis.constructResponse(event);
 
         event.getChannel().sendMessage(response).queue();
     }

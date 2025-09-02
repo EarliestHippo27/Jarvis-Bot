@@ -1,2 +1,5 @@
 token=TOKEN
 GEMINI_API_KEY=API_KEY
+db_username=db
+db_password=pass
+db_url=asdasdasdasd
